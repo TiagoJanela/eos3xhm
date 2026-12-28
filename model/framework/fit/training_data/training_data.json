@@ -1,0 +1,97 @@
+{
+  "eos_id": "eos3xhm",
+  "slug": "hades-oral-druglikeness",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The labels say where a molecule came from (approved oral drug, or a non-drug from ChEMBL, ZINC or GDB). The model was trained on a random 80% (6,484 of 8,106 rows); the rest is the authors' test set.",
+  "licence_note": "Licence values are copied from the December record and are under review.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "superset",
+  "n_trained": 6484,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "hades_score",
+      "status": "extracted",
+      "file": "data/hades_score.csv",
+      "n_rows": 8106,
+      "n_positives": 1488,
+      "label_type": "binary",
+      "label_rule": "1 = approved oral drug (phase 4), 0 = non-drug molecule",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/Narek-Petros-yan/HADES/blob/fb141ca4ee626008fb0233cfaa6e7101895c7fed/initial_data_for_HADES_pipeline.csv",
+      "source_key": "column phase (4 -> 1, 0 -> 0)",
+      "data_license": "MIT AND CC-BY-SA-3.0",
+      "data_license_source": "https://github.com/Narek-Petros-yan/HADES/blob/df6103e2aa2f6b2aa93d881b5e06efd7add0652e/LICENSE",
+      "data_license_basis": "repo-license",
+      "evidence": "December review: HADES notebook, train_test_split(random_state=42, test_size=0.2); checkpoints identical to upstream",
+      "note": "full table; shipped model trained on the 6,484-row random train split"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "admet-ai-training",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "ADMET datasets of the Therapeutics Data Commons, used to train ADMET-AI",
+      "label_origin": "measured",
+      "negatives": "measured",
+      "training_subset": "none",
+      "data_match": "none",
+      "reason_code": "public_dataset",
+      "reason": "Public datasets; the record of eos7m30 stores one file per dataset.",
+      "dataset_url": "https://tdcommons.ai/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "install.yml pins admet-ai 1.3.1; the authors' README and HADES/featurize.py use its predictions as features",
+      "confidence": "high",
+      "note": "The licence differs per dataset, see eos7m30."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "whole table",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "all 8,106 rows instead of the 6,484-row train split"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "checked: no full-data HADES model upstream"
+    },
+    {
+      "gate": "licence",
+      "decision": "correct: MIT AND CC-BY-SA-3.0",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "repo licence plus ChEMBL share-alike for its share"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "upload",
+      "decision": "yes",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "eosvc-models-public, 5 files"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with manifest and coverage tables)",
+    "collected": "December 2026",
+    "converted": "2026-12-23"
+  }
+}
