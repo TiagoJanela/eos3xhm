@@ -5,11 +5,11 @@
   "subtask": "Property calculation or prediction",
   "ml_task": "classification",
   "status": "extracted",
-  "caveat": "The labels say where a molecule came from (approved oral drug, or a non-drug from ChEMBL, ZINC or GDB). The model was trained on a random 80% (6,484 of 8,106 rows); the rest is the authors' test set.",
+  "caveat": "The labels say where a molecule came from: an approved oral drug, or a molecule of ChEMBL, ZINC or GDB that is not a drug.",
   "licence_note": "Licence values are copied from the December record and are under review.",
   "label_origin": "membership",
   "negatives": "borrowed",
-  "training_subset": "superset",
+  "training_subset": "train_split",
   "n_trained": 6484,
   "data_match": "exact",
   "endpoints": [
@@ -17,8 +17,8 @@
       "name": "hades_score",
       "status": "extracted",
       "file": "data/hades_score.csv",
-      "n_rows": 8106,
-      "n_positives": 1488,
+      "n_rows": 6484,
+      "n_positives": 1177,
       "label_type": "binary",
       "label_rule": "1 = approved oral drug (phase 4), 0 = non-drug molecule",
       "n_excluded": 0,
@@ -29,8 +29,9 @@
       "data_license": "MIT AND CC-BY-SA-3.0",
       "data_license_source": "https://github.com/Narek-Petros-yan/HADES/blob/df6103e2aa2f6b2aa93d881b5e06efd7add0652e/LICENSE",
       "data_license_basis": "repo-license",
-      "evidence": "December review: HADES notebook, train_test_split(random_state=42, test_size=0.2); checkpoints identical to upstream",
-      "note": "full table; shipped model trained on the 6,484-row random train split"
+      "evidence": "HADES notebook: train_test_split with random_state 42 and test_size 0.2 on this table; the checkpoints are identical to the authors'.",
+      "note": "Test set, not stored: the other 1,622 of the 8,106 rows. The GDB molecules are computer-generated.",
+      "confidence": "high"
     }
   ],
   "libraries": [
@@ -59,7 +60,7 @@
       "decision": "whole table",
       "by": "GemmaTuron",
       "date": "2026-12-01",
-      "note": "all 8,106 rows instead of the 6,484-row train split"
+      "note": "all 8,106 rows instead of the 6,484-row train split. Changed on 29 December 2026 (TiagoJanela): only the rows that trained the model are stored."
     },
     {
       "gate": "mapping",
